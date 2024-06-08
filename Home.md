@@ -18,7 +18,7 @@
 
 ### Details
 
-MPI Cartridge Slots
+[MPI Cartridge Slots](MPI-Cartridge-Slots)
 
 Video
 
