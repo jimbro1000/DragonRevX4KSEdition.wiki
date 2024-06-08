@@ -20,7 +20,7 @@
 
 [MPI Cartridge Slots](MPI-Cartridge-Slots)
 
-Video
+[Video Boards](Video-Boards)
 
 Audio
 
