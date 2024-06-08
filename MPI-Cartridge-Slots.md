@@ -1,0 +1,13 @@
+# Cartridge Slots
+
+Instead of the standard single cartridge slot the board has an integral MPI with four slots. These (should) behave the same as the standard CoCo MPI slots.
+
+A default slot needs to be selected using the two dip switches
+
+## ToDo
+
+An option to disable the MPI support so that the board behaves as a standard (single) cartridge port
+
+## GAL programming
+
+The programming for the GAL that provides MPI logic is borrowed from an existing project
