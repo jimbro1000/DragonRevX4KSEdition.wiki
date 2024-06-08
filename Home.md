@@ -22,9 +22,9 @@
 
 [Video Boards](Video-Boards)
 
-Audio
+[Audio Boards](Audio-Boards)
 
-Expansion Slots
+[Expansion Slots](Expansion-Slots)
 
 Memory Paging
 
