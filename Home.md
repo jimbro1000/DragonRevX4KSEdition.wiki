@@ -26,8 +26,8 @@
 
 [Expansion Slots](Expansion-Slots)
 
-Memory Paging
+[Memory Paging](Memory-Paging)
 
-Rom Paging
+[Rom Paging](Rom-Paging)
 
-SAMx4
+[SAMx4](SAMx4)
