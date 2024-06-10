@@ -7,6 +7,7 @@ The SAMx4 maintains most of the original mapped memory addresses for latching th
 ## Mapped Addresses
 
 | Address (hex/decimal) | Action | Notes |
+| --------------------- | ------ | ----- |
 | FFC0 / 65482 | Clear / Set V0 | Compatibility mode - V is a 3 bit video mode register |
 | FFC0 / 65482 | Set V0..3 | Expanded mode - V is a 4 bit video mode register |
 | FFC2 / 65484 | Clear / Set V1 | |
