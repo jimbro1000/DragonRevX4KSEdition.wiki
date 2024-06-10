@@ -14,13 +14,13 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 | $FF00 - $FFEF | SAM registers and Peripheral IO |
 | $FF00 - $FF1F | PIA 0 & Serial port |
 | $FF20 - $FF23 | PIA 1 |
-| $FF24 - $FF27 | PIA 1b - video expansion slot |
-| $FF28 - $FF2F | PIA 1c and 1d - audio expansion slot |
-| $FF30 - $FF37 | PIA 1e and 1f - expansion slot 3 |
-| $FF38 - $FF3F | PIA 1g and 1h - expansion slot 4 |
-| $FF40 - $FF5F | PIA 2 - external |
+| $FF24 - $FF27 | PIA 1b | video expansion slot |
+| $FF28 - $FF2F | PIA 1c and 1d | audio expansion slot |
+| $FF30 - $FF37 | PIA 1e and 1f | expansion slot 3 |
+| $FF38 - $FF3F | PIA 1g and 1h | expansion slot 4 |
+| $FF40 - $FF5F | PIA 2 | external |
 | $FF60 - $FFBF | reserved |
-| $FFC0 - $FFDF | SAM - see [Sam Registers](Sam-Registers) |
+| $FFC0 - $FFDF | SAM | see [SAMx4 Registers](SAMx4-Registers) |
 | $FFE0 - $FFEF | reserved |
 | $FFF0 - $FFFF | CPU vectors |
 
