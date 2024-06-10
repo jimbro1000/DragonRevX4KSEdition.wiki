@@ -10,4 +10,4 @@ An option to disable the MPI support so that the board behaves as a standard (si
 
 ## GAL programming
 
-The programming for the GAL that provides MPI logic is borrowed from an existing project
+The programming for the GAL that provides MPI logic is borrowed from an existing project. The source for the GAL can be found on the [CoCoDragonMultipak Repo](https://github.com/TheLittleEngineers/CoCoDragon-MultiPakInterface-CC-Multi-Pak_Version_1.2)
