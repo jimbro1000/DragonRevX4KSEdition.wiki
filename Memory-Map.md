@@ -20,6 +20,10 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 | $FF38 - $FF3F | PIA 1g and 1h | expansion slot 4 |
 | $FF40 - $FF5F | PIA 2 | external |
 | $FF60 - $FFBF | reserved |
+| $FF90 | Set task id |
+| $FFA0 | Select paging register | Registers are selected for the current task only |
+| $FFA1 | Upper byte of page register |
+| $FFA2 | Lower byte of page register | Writing to the lower byte commits changes to the selected register |
 | $FFC0 - $FFDF | SAM | see [SAMx4 Registers](SAMx4-Registers) |
 | $FFE0 - $FFEF | reserved |
 | $FFF0 - $FFFF | CPU vectors |
