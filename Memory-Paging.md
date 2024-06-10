@@ -4,6 +4,8 @@ As an extension to the original SAM capabilities the SAMx includes paging of mem
 
 The page size has not been finalised but will be either 2K, 4K or 8K.
 
+[Memory Map](Memory-Map)
+
 ## Paging Registers
 
 $FF90 allows the selection of the page block id. Id 0 denotes $0000 and increments with each block.
