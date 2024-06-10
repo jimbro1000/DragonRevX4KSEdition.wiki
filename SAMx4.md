@@ -19,3 +19,7 @@ The standard SAM can repeat rows of video data for lower resolution modes or tex
 Another limitation of the standard SAM is that (unless set to DMA) the lower bits of the video address register are reset at the end of each row. This results in the address covering 16 bytes or 32 bytes of data are erased, the upgraded video can render 40 byte wide or 64 byte wide data which requires the standard reset of address bits needs to be modified.
 
 note: the faster video operation results in an increase in the amount of RAM required for the video bitmap up to a maximum of 25KB
+
+## SAMx4 Register Switches
+
+For a comprehensive list of all SAM registers and their mapped addresses: [SAMx4 Registers](SAMx4-Registers)
