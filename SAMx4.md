@@ -154,3 +154,26 @@ as the CPU will not respond while the HALT
 signal is asserted. The TSC signal could be
 used to ensure that the data and address bus
 on the CPU is in a high-impedence state.
+
+### Data Bus Arbitration ###
+
+The original design requires that the CPU
+data bus be isolated from video data reads.
+Likewise the video subsystem should only be
+exposed to data reads. The original specification
+allowed CPU and video reads to be exposed to
+the VDG but for fast operation this is refined
+to only allow video reads to hit the VDG and
+for that data to be maintained for a full
+VDG read cycle, which may be 1, 2 or 4 times
+the length of a CPU clock cycle depending on
+CPU clock speed.
+
+Other than the VDG all other data driven
+components on the board are permanently
+connected to the data and address buses.
+
+It is the responsibility of the memory board
+to provide data on both data buses and
+control when the data is exposed on read
+operations.
