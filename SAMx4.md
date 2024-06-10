@@ -10,6 +10,10 @@ The expansion of the memory address space from 64KB to 16MB requires paging of t
 
 The original Dragon CPU ran at 0.89MHz with options to run at higher speed depending on the address being accessed (address dependent mode) or full double speed but this rendered the video output unusable. The Super SAMx4 enables faster speed operations, the default remains 0.89MHz, address dependent mode is as before but the double speed does not disrupt the video output. In addition to this the CPU can run at 3.6MHz provided the fitted CPU can support it, for this it is recommended to use an Hitachi HD63C09e.
 
+The interleaved video reads needs to be managed to maintain the correct clock speed for video independently of the CPU speed. At normal operating speed the CPU:VDG ratio is 1:1. At double clock speed the ratio is 2:1, and at quad speed it is 4:1. The VDG is fed data through a buffer that only loads data on the VDG read cycle. If an expanded video mode is used that requires a double speed for VDG reads the CPU must also be operating at double speed.
+
+The video expansion slot has the capability to drive the Z address bus independently (orchestrated by the SAMx4 still), this would bypass any memory paging set.
+
 ## Video Operation
 
 In the original SAM, responsibility for video data reads is shared between the VDG and SAM. The SAM generates the video clock, the VDG generates the lowest single bit of the video address while the SAM expands the video address and triggers the data read. The speed of data reads is limited to 0.89MHz which equates to 1 bit of data per pixel of the video generation. With the CPU clock running at higher speeds the possibility for higher definition video is possible. With a stock VDG only the original video and pixel clock speeds are viable but an upgraded VDG can leverage more colours or higher resolution.
@@ -20,6 +24,72 @@ Another limitation of the standard SAM is that (unless set to DMA) the lower bit
 
 note: the faster video operation results in an increase in the amount of RAM required for the video bitmap up to a maximum of 25KB
 
+### Revised V Register ###
+
+| V0-3 | /X | /Y | Behaviour on HS | Notes            |
+| ---- | -- | -- | --------------- | ---------------- |
+| 0000 | 1  | 12 | clear B1-4      | Alpha            |
+| 0001 | 3  |  1 | clear B1-3      |                  |
+| 0010 | 1  |  3 | clear B1-4      |                  |
+| 0011 | 2  |  1 | clear B1-3      |                  |
+| 0100 | 1  |  2 | clear B1-4      |                  |
+| 0101 | 1  |  1 | clear B1-3      |                  |
+| 0110 | 1  |  1 | clear B1-4      |                  |
+| 0111 | 1  |  1 | none (DMA)      |                  |
+| 1000 | 1  | 12 | B - 40          | Wide Alpha       |
+| 1001 | 1  |  8 | clear B1-4      | Short Alpha      |
+| 1010 | 1  |  1 | B - 40          |                  |
+| 1011 | 1  |  8 | B - 40          | Wide Short Alpha |
+| 1100 | 1  |  1 | clear B1-5      |                  |
+| 1101 | 1  |  1 | B - 64          | 16-bit data      |
+| 1110 | 1  |  1 | B - 80          | Wide 16-bit data |
+| 1111 | 1  |  1 | none (DMA)      |                  |
+
+The additional modes enable three extra (possible)
+features:
+
+1. 40 byte screen width - (320 pixels)
+2. 8 row height text
+3. Double rate data (64 or 80 byte width)
+
+The practicality of using these modes and how
+the row reset behaves on repeated rows (12, 8,
+3 or 2). The default BASIC roms will not
+provide support for the new modes, custom code
+will be required.
+
 ## SAMx4 Register Switches
 
 For a comprehensive list of all SAM registers and their mapped addresses: [SAMx4 Registers](SAMx4-Registers)
+
+## Design Notes ##
+### CPU Speed and VDG Interaction ###
+
+Normally the VDG is exposed to data from
+both parts of the timing phase but given
+we don't need to send CPU data to the
+VDG, the LS273 can be set to only expose
+graphic data. The RAS0 signal used to
+trigger a load on the LS273 is artificial
+in nature given the memory is SRAM so no
+RAS/CAS multiplexing is technically required.
+In this context the RAS0 signal needs to
+isolated from the "regular" RAS0 and then
+timed to only fire at the original
+0.89MHz.
+
+The alternative to this is to use a block
+of dual port memory that allows the VDG
+to operate on a completely different
+clock cycle to the CPU, severing the need
+for the CPU to operate at a multiple of
+the VDG speed. In this mode of operation
+the SAM no longer needs to provide the
+VCLK signal or prepare the RAS0 signal
+and data. There are clear advantages to
+this approach but it does add other
+complexities and a 32k DPSRAM is not the
+cheapest option (although two 16k DPSRAM
+is likely to be *much* cheaper) or the
+smallest given the need for twice as
+many IO pins.
