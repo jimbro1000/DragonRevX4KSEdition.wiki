@@ -1,0 +1,32 @@
+# SAMx4 Registers
+
+## Operation
+
+The SAMx4 maintains most of the original mapped memory addresses for latching the register bits. The major change is that the "memory size" switch is deprecated, in its place is a compatibility switch that keeps the SAMx4 operating in the default compatibility mode. Outside of compatibility mode the "clear/set" pairs change slightly. Where a register is larger than a single bit in length, any write to the lowest address pair for that register will set the entire register from the data bus (something that is simply not possible with the original 6883 as it doesn't have any connection to the bus). Normally the lowest address of each pair clears the register bit, the upper address sets the register bit.
+
+## Mapped Addresses
+
+| Address (hex/decimal) | Action | Notes |
+| FFC0 / 65482 | Clear / Set V0 | Compatibility mode - V is a 3 bit video mode register |
+| FFC0 / 65482 | Set V0..3 | Expanded mode - V is a 4 bit video mode register |
+| FFC2 / 65484 | Clear / Set V1 | |
+| FFC4 / 65486 | Clear / Set V2 | |
+| FFC6 / 65488 | Clear / Set D0 | Compatiblity mode - D is a 7 bit register for the video base address (*512) |
+| FFC6 / 65488 | Set D0..7 | Expanded mode - D is an 8 bit register for video base address |
+| FFC8 / 65490 | Clear / Set D1 | |
+| FFCA / 65492 | Clear / Set D2 | |
+| FFCC / 65494 | Clear / Set D3 | |
+| FFCE / 65496 | Clear / Set D4 | |
+| FFD0 / 65498 | Clear / Set D5 | |
+| FFD2 / 65500 | Clear / Set D6 | |
+| FFD4 / 65552 | Clear / Set P1 | P1 optionally maps the upper 64k ram to $0000 in RAM/ROM mode |
+| FFD6 / 65494 | Clear / Set R0 | Compatibility mode - R is a 2 bit register controlling clock speed |
+| FFD6 / 65494 | Set R0..1 | Expanded mode |
+| FFD8 / 65496 | Clear / Set R1 | |
+| FFDA / 65498 | Clear / Set M0 | Compatibility mode - M0 toggles compatibility mode |
+| FFDC / 65500 | Clear / Set M1 | No function (reserved for future use) |
+| FFDE / 65502 | Clear / Set TY | Toggles between memory map types - RAM/ROM or all RAM |
+
+FFE0 - FFEF is unused, reserved for the Dragon Plus board
+
+FFF0 - FFFF is the CPU vectors
