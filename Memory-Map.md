@@ -5,7 +5,7 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 ## Map
 
 | Address Range | Usage | Notes |
-| ------------- | ----- | ----- |
+|:------------- |:----- |:----- |
 | $0000 - $7FFF | Lower 32K RAM page | Can be remapped to the upper 32K using P1 under RAM/ROM memory map type |
 | $8000 - $9FFF | Lower system ROM (R0) | The last 16 bytes are mapped to $FFF0 - $FFFF |
 | $A000 - $BFFF | Upper system ROM (R1) | |
@@ -46,7 +46,7 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 ### Expanded Memory Map
 
 | Address Range | Notes |
-|:------------- | ----- |
+|:------------- |:----- |
 | $000000 - $00FFFF | CPU and VDG addressable range |
 | $000000 - $01FFFF | VDG addressable range in expanded mode |
 | $010000 - $3FFFFF | Maximum onboard paged RAM |
