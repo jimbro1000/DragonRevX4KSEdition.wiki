@@ -37,7 +37,7 @@ FFF0 - FFFF is the CPU vectors
 | Register | Size | Usage |
 | -------- | ---- | ----- |
 | V | 3 bits | Video addressing mode - 4 bits in expanded mode |
-| F | 7 bits | Video base addressing multiples of 512 bytes - 8 bits in expanded mode, after a vertical sync the VDG address counter bits 9 - 15 are loaded with the value held in F, the lower 8 bits are set to 0 |
+| F | 7 bits | Video base addressing multiples of 512 bytes - 8 bits in expanded mode, after a vertical sync the VDG address counter bits 9 - 15 are loaded with the value held in F, the lower 8 bits are set to 0. In expanded mode bits 9-16 are loaded from F |
 | P | 1 bit | RAM/ROM mode page register |
 | R | 2 bits | CPU speed control |
 | M | 2 bits | Used to define Memory size in original SAM, unused here |
