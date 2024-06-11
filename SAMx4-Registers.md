@@ -12,14 +12,14 @@ The SAMx4 maintains most of the original mapped memory addresses for latching th
 | FFC0 / 65482 | Set V0..3 | Expanded mode - V is a 4 bit video mode register |
 | FFC2 / 65484 | Clear / Set V1 | |
 | FFC4 / 65486 | Clear / Set V2 | |
-| FFC6 / 65488 | Clear / Set D0 | Compatiblity mode - D is a 7 bit register for the video base address (*512) |
-| FFC6 / 65488 | Set D0..7 | Expanded mode - D is an 8 bit register for video base address |
-| FFC8 / 65490 | Clear / Set D1 | |
-| FFCA / 65492 | Clear / Set D2 | |
-| FFCC / 65494 | Clear / Set D3 | |
-| FFCE / 65496 | Clear / Set D4 | |
-| FFD0 / 65498 | Clear / Set D5 | |
-| FFD2 / 65500 | Clear / Set D6 | |
+| FFC6 / 65488 | Clear / Set F0 | Compatiblity mode - F is a 7 bit register for the video base address (*512) |
+| FFC6 / 65488 | Set F0..7 | Expanded mode - F is an 8 bit register for video base address |
+| FFC8 / 65490 | Clear / Set F1 | |
+| FFCA / 65492 | Clear / Set F2 | |
+| FFCC / 65494 | Clear / Set F3 | |
+| FFCE / 65496 | Clear / Set F4 | |
+| FFD0 / 65498 | Clear / Set F5 | |
+| FFD2 / 65500 | Clear / Set F6 | |
 | FFD4 / 65552 | Clear / Set P1 | P1 optionally maps the upper 64k ram to $0000 in RAM/ROM mode |
 | FFD6 / 65494 | Clear / Set R0 | Compatibility mode - R is a 2 bit register controlling clock speed |
 | FFD6 / 65494 | Set R0..1 | Expanded mode |
