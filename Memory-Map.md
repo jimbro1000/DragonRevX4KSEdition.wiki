@@ -46,7 +46,7 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 ### Expanded Memory Map
 
 | Address Range | Notes |
-| ------------- | ----- |
+|+------------- | ----- |
 | $000000 - $00FFFF | CPU and VDG addressable range |
 | $000000 - $01FFFF | VDG addressable range in expanded mode |
 | $010000 - $3FFFFF | Maximum onboard paged RAM |
