@@ -30,7 +30,7 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 | $FFA1 | Upper byte of page register | |
 | $FFA2 | Lower byte of page register | Writing to the lower byte commits changes to the selected register |
 | $FFA8 | Select ROM paging register | Registers are selected for the current task only |
-| $FFA9 | ROM page address | 1-255, a value of 0 designates the page as RAM |
+| $FFA9 | ROM page address | 1-255, a value of 0 designates the page as RAM (4) |
 | $FFC0 - $FFDF | SAM | see [SAMx4 Registers](SAMx4-Registers) |
 | $FFE0 - $FFEF | reserved |
 | $FFF0 - $FFFF | CPU vectors |
@@ -40,6 +40,8 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 (2) Tasks are identified by 2 bits - bits 0 and 1, 00 = task 0 (typically reserved for the operating system), 01 = task 1, 10 = task 2, 11 = task 3. Bit 5 is used to specify the resolution of the timer, clearing the bit used a slow timer, setting the bit uses a fast timer.
 
 (3) The SAMx4 can generate interrupts according to the bit masks set for IRQ and FIRQ. The only bit defined at the moment is bit 5 and is triggered by the timer (counting down to 0). If the bit is cleared the SAMx4 will not generate an interrupt, if set the interrupt will be generated against the chosen interrupt line ($FF92 for IRQ, $FF93 for FIRQ). It is currently possible to specify an interrupt on both lines, in this situation FIRQ will be used.
+
+(4) In the RAM type memory map the paging for any of the registers can be set to bank of the ROM, in the RAM/ROM type memory map the R0 and R1 blocks need to behave differently. R0 at $8000 is mapped in 4 blocks to $00000 of the ROM by default, R1 is mapped to $A000 in 4 blocks at $02000. R2 is bound exclusively to the cartridge port ROM space at $C000, there is no mechanism to map this to a ROM bank. In RAM mode R2 can be mapped to a RAM or ROM bank but if a cartridge is fitted the paging is ignored and the cartridge ROM is used instead.
 
 ### Expanded Memory Map
 
