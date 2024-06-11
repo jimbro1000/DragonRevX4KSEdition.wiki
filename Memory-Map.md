@@ -22,8 +22,8 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 | $FF60 - $FFBF | reserved |
 | $FF90 | Set compatible mode | bit 7 (1) |
 | $FF91 | Set task id | bits 0 and 1 (2) |
-| $FF92 | IRQ control | bits (3) |
-| $FF93 | FIRQ control | bits (3) |
+| $FF92 | IRQ control bits | (3) |
+| $FF93 | FIRQ control bits | (3) |
 | $FF94 | MSB of timer |
 | $FF95 | LSB of timer |
 | $FFA0 | Select RAM paging register | Registers are selected for the current task only |
