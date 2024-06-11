@@ -20,13 +20,26 @@ By default the RevX4 maintains the original Dragon memory mapping. The computer 
 | $FF38 - $FF3F | PIA 1g and 1h | expansion slot 4 |
 | $FF40 - $FF5F | PIA 2 | external |
 | $FF60 - $FFBF | reserved |
-| $FF90 | Set task id |
-| $FFA0 | Select paging register | Registers are selected for the current task only |
-| $FFA1 | Upper byte of page register |
+| $FF90 | Set compatible mode - bit 7 (1) |
+| $FF91 | Set task id - bits 0 and 1 (2) |
+| $FF92 | IRQ control bits (3) |
+| $FF93 | FIRQ control bits (3) |
+| $FF94 | MSB of timer |
+| $FF95 | LSB of timer |
+| $FFA0 | Select RAM paging register | Registers are selected for the current task only |
+| $FFA1 | Upper byte of page register | |
 | $FFA2 | Lower byte of page register | Writing to the lower byte commits changes to the selected register |
+| $FFA8 | Select ROM paging register | Registers are selected for the current task only |
+| $FFA9 | ROM page address | 1-255, a value of 0 designates the page as RAM |
 | $FFC0 - $FFDF | SAM | see [SAMx4 Registers](SAMx4-Registers) |
 | $FFE0 - $FFEF | reserved |
 | $FFF0 - $FFFF | CPU vectors |
+
+(1) Compatibility mode forces the SAMx4 to behave as an original MC6883 SAM. Setting the bit to 1 turns compatibility on, clearing the bit enables the additional SAMx4 features. The other bits of the register are unused.
+
+(2) Tasks are identified by 2 bits - bits 0 and 1, 00 = task 0 (typically reserved for the operating system), 01 = task 1, 10 = task 2, 11 = task 3. Bit 5 is used to specify the resolution of the timer, clearing the bit used a slow timer, setting the bit uses a fast timer.
+
+(3) The SAMx4 can generate interrupts according to the bit masks set for IRQ and FIRQ. The only bit defined at the moment is bit 5 and is triggered by the timer (counting down to 0). If the bit is cleared the SAMx4 will not generate an interrupt, if set the interrupt will be generated against the chosen interrupt line ($FF92 for IRQ, $FF93 for FIRQ). It is currently possible to specify an interrupt on both lines, in this situation FIRQ will be used.
 
 ### Expanded Memory Map
 
