@@ -32,13 +32,20 @@ FFE0 - FFEF is unused, reserved for the Dragon Plus board
 
 FFF0 - FFFF is the CPU vectors
 
-## Registers
+## Programmable Registers
 
 | Register | Size | Usage |
 | -------- | ---- | ----- |
-| V | 3 bits | Video addressing mode |
-| D | 7 bits | Video base addressing multiples of 512 bytes |
+| V | 3 bits | Video addressing mode - 4 bits in expanded mode |
+| F | 7 bits | Video base addressing multiples of 512 bytes - 8 bits in expanded mode |
 | P | 1 bit | RAM/ROM mode page register |
 | R | 2 bits | CPU speed control |
 | M | 2 bits | Used to define Memory size in original SAM, unused here |
 | TY | 1 bit | Memory Map Type |
+
+## Internal Registers
+
+| Register | Size | Usage |
+| -------- | ---- | ----- |
+| C | 7 bits | DRAM refresh counter - unused here |
+| B | 16 bits | VDG address counter - 17 bits in expanded mode |
