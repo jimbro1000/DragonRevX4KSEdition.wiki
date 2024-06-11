@@ -24,10 +24,21 @@ The SAMx4 maintains most of the original mapped memory addresses for latching th
 | FFD6 / 65494 | Clear / Set R0 | Compatibility mode - R is a 2 bit register controlling clock speed |
 | FFD6 / 65494 | Set R0..1 | Expanded mode |
 | FFD8 / 65496 | Clear / Set R1 | |
-| FFDA / 65498 | Clear / Set M0 | Compatibility mode - M0 toggles compatibility mode |
-| FFDC / 65500 | Clear / Set M1 | No function (reserved for future use) |
+| FFDA / 65498 | Clear / Set M0 | No function |
+| FFDC / 65500 | Clear / Set M1 | No function |
 | FFDE / 65502 | Clear / Set TY | Toggles between memory map types - RAM/ROM or all RAM |
 
 FFE0 - FFEF is unused, reserved for the Dragon Plus board
 
 FFF0 - FFFF is the CPU vectors
+
+## Registers
+
+| Register | Size | Usage |
+| -------- | ---- | ----- |
+| V | 3 bits | Video addressing mode |
+| D | 7 bits | Video base addressing multiples of 512 bytes |
+| P | 1 bit | RAM/ROM mode page register |
+| R | 2 bits | CPU speed control |
+| M | 2 bits | Used to define Memory size in original SAM, unused here |
+| TY | 1 bit | Memory Map Type |
