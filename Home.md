@@ -5,7 +5,7 @@
 ## Target Features
 
 * Fast HD63C09 support (max 3.6MHz)
-* Memory paging across (up to) 16MB
+* Memory paging across 4MB (up to 16MB)
 * Multiple tasks
 * Super SAMx4
 * 4 MPI Cartridge Slots
