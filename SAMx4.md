@@ -177,3 +177,42 @@ It is the responsibility of the memory board
 to provide data on both data buses and
 control when the data is exposed on read
 operations.
+
+## Blitter Operation
+
+The SAMx4 is capable of performing memory copies
+without the need for read and write operations
+from the CPU.
+
+To enable blitter operation the CPU must 
+surrender control of the data bus. This is done
+by triggering the start of a blit through the
+SAMx4 which will then HALT the CPU.
+
+A blit can be up-to 256bytes of memory for RAM to ROM
+copies or 8Kb for other copies.
+
+### Preconditions and Performance
+
+The blit operation occurs in the vertical blank
+period of the video display timing. If performance
+is a consideration it is best to wait until just
+before the vertical sync to trigger the blit
+otherwise the time required can be a full video
+frame.
+
+The blit operations runs at the full 4x clock speed
+requiring just a single cpu clock tick to perform
+the read and write. This is done by "borrowing" the
+video side of the clock cycle. This limits the size
+of the copy to what can be performed in the 35 rows
+of the vertical sync. This is an upper limit of 
+14000 bytes but is reduced to 8192 bytes to minimise
+the size of the blitter byte counter and ensure
+adequate time for the process to resume normal clock
+operation. In practise this means that a full RAM 
+page can be copied on every single video frame.
+
+Because the blit operation is independent of the
+CPU the maximum size of the blit is the same
+regardless of the CPU performance capability.
