@@ -53,3 +53,8 @@ Data Latch:
 | VDG 1x   | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | VDG 2x   | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | MMU      | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## Data Access Timing
+
+The time required to write to RAM or retrieve data from RAM is restricted by the access time and the latency in the supporting logic. The guaranteed maximum access time has to be less than two raw clock cycles - approximately 140ns. If the maximum time is respected all 8 access slices can be used to perform the required tasks but the length of the slower clock cycles need to have the data access stretched to maintain stable data on the bus visible to the device. This is achieved by loading latches from the fast data bus and then outputting the data throughout the slower cycle.
+
