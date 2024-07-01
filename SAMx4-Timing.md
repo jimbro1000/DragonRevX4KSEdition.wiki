@@ -54,7 +54,7 @@ Data Latch:
 | VDG 2x   | 0 | X | X | 1 | 1 | 0 | 0 | 0 | 0 | X | X | 1 | 1 | 0 | 0 | 0 |
 | MMU      | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
-X = data window open, latched data invalid
+X = data window open, latched data invalid  
 V = data window open, latched data valid
 
 ## Data Access Timing
