@@ -55,8 +55,8 @@ Data Latch:
 | MMU      | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 X = data window open, latched data invalid  
-V = data window open, latched data valid
-1 = data bus frame active, latch data
+V = data window open, latched data valid  
+1 = data bus frame active, latch data  
 0 = data bus frame inactive
 
 Data windows *must* end on a 1 or a V
