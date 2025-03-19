@@ -1,14 +1,14 @@
-# Super SAMx4
+# SAMx64
 
-The replacement for the original 6883 SAM is a synthetic FPGA solution (the Super SAMx4) that provides all of the original functionality required to operate the main board while adding new features to support the additional hardware.
+The replacement for the original 6883 SAM is a synthetic FPGA solution (the SAMx64) that provides all of the original functionality required to operate the main board while adding new features to support the additional hardware. Following Ciaran Anscomb's naming convention, the full name of the implementation should be SAMx64K - 65536 times the original addressing capacity of the original Motorola SAM chip. 
 
 ## Memory
 
-The expansion of the memory address space from 64KB to 16MB requires paging of the RAM, allowing software to associate blocks of the default addressable 64KB to any equivalent sized block within the full memory space.
+The expansion of the memory address space from 64KB to 4MB requires paging of the RAM, allowing software to associate blocks of the default addressable 64KB to any equivalent sized block within the full memory space.
 
 ## CPU Speed
 
-The original Dragon CPU ran at 0.89MHz with options to run at higher speed depending on the address being accessed (address dependent mode) or full double speed but this rendered the video output unusable. The Super SAMx4 enables faster speed operations, the default remains 0.89MHz, address dependent mode is as before but the double speed does not disrupt the video output. In addition to this the CPU can run at 3.6MHz provided the fitted CPU can support it, for this it is recommended to use an Hitachi HD63C09e.
+The original Dragon CPU ran at 0.89MHz with options to run at higher speed depending on the address being accessed (address dependent mode) or full double speed but this rendered the video output unusable. The SAMx64 enables faster speed operations, the default remains 0.89MHz, address dependent mode is as before but the double speed does not disrupt the video output. In addition to this the CPU can run at 3.6MHz provided the fitted CPU can support it, for this it is recommended to use an Hitachi HD63C09e.
 
 The interleaved video reads needs to be managed to maintain the correct clock speed for video independently of the CPU speed. At normal operating speed the CPU:VDG ratio is 1:1. At double clock speed the ratio is 2:1, and at quad speed it is 4:1. The VDG is fed data through a buffer that only loads data on the VDG read cycle. If an expanded video mode is used that requires a double speed for VDG reads the CPU must also be operating at double speed.
 
@@ -18,7 +18,7 @@ The video expansion slot has the capability to drive the Z address bus independe
 
 In the original SAM, responsibility for video data reads is shared between the VDG and SAM. The SAM generates the video clock, the VDG generates the lowest single bit of the video address while the SAM expands the video address and triggers the data read. The speed of data reads is limited to 0.89MHz which equates to 1 bit of data per pixel of the video generation. With the CPU clock running at higher speeds the possibility for higher definition video is possible. With a stock VDG only the original video and pixel clock speeds are viable but an upgraded VDG can leverage more colours or higher resolution.
 
-The standard SAM can repeat rows of video data for lower resolution modes or text modes but is limited to 12 rows (for text), 3 or 2 rows for graphic data. The SAMx4 extends the options to 8 rows (intended for text).
+The standard SAM can repeat rows of video data for lower resolution modes or text modes but is limited to 12 rows (for text), 3 or 2 rows for graphic data. The SAMx64 extends the options to 8 rows (intended for text).
 
 Another limitation of the standard SAM is that (unless set to DMA) the lower bits of the video address register are reset at the end of each row. This results in the address covering 16 bytes or 32 bytes of data are erased, the upgraded video can render 40 byte wide or 64 byte wide data which requires the standard reset of address bits needs to be modified.
 
@@ -58,7 +58,7 @@ the row reset behaves on repeated rows (12, 8,
 provide support for the new modes, custom code
 will be required.
 
-## SAMx4 Register Switches
+## SAMx64 Register Switches
 
 For a comprehensive list of all SAM registers and their mapped addresses: [SAMx4 Registers](SAMx4-Registers)
 
@@ -180,14 +180,14 @@ operations.
 
 ## Blitter Operation
 
-The SAMx4 is capable of performing memory copies
+The SAMx64 is capable of performing memory copies
 without the need for read and write operations
 from the CPU.
 
 To enable blitter operation the CPU must 
 surrender control of the data bus. This is done
 by triggering the start of a blit through the
-SAMx4 which will then HALT the CPU.
+SAMx64 which will then HALT the CPU.
 
 A blit can be up-to 256bytes of memory for RAM to ROM
 copies or 8Kb for other copies.
