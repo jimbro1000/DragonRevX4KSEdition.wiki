@@ -1,4 +1,4 @@
-# Welcome to the Dragon RevX4 Kitchen Sink Edition wiki!
+# Welcome to the Dragon RevX64 Kitchen Sink Edition wiki!
 
 ![Render of Dragon RevX4 Plus Board](https://github.com/jimbro1000/DragonRevX4KSEdition/blob/main/DragonRevX4Plus.png)
 
@@ -7,7 +7,7 @@
 * Fast HD63C09 support (max 3.6MHz)
 * Memory paging across 4MB (up to 16MB)
 * Multiple tasks
-* Super SAMx4
+* SAMx64
 * 4 MPI Cartridge Slots
 * ISA style expansion slots (not PC compatible)
 * UART driven RS232
