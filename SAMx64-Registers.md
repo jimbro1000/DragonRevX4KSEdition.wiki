@@ -1,4 +1,4 @@
-# SAMx4 Registers
+# SAMx64 Registers
 
 ## Operation
 
