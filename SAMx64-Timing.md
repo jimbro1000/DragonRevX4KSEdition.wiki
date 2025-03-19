@@ -1,4 +1,4 @@
-# SAMx4 Timing
+# SAMx64 Timing
 
 ## Raw Clock to Quadrature Clock Timing
 
