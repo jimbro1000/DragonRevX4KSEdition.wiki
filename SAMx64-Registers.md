@@ -2,7 +2,7 @@
 
 ## Operation
 
-The SAMx4 maintains most of the original mapped memory addresses for latching the register bits. The major change is that the "memory size" switch is deprecated, in its place is a compatibility switch that keeps the SAMx4 operating in the default compatibility mode. Outside of compatibility mode the "clear/set" pairs change slightly. Where a register is larger than a single bit in length, any write to the lowest address pair for that register will set the entire register from the data bus (something that is simply not possible with the original 6883 as it doesn't have any connection to the bus). Normally the lowest address of each pair clears the register bit, the upper address sets the register bit.
+The SAMx64 maintains most of the original mapped memory addresses for latching the register bits. The major change is that the "memory size" switch is deprecated, in its place is a compatibility switch that keeps the SAMx64 operating in the default compatibility mode. Outside of compatibility mode the "clear/set" pairs change slightly. Where a register is larger than a single bit in length, any write to the lowest address pair for that register will set the entire register from the data bus (something that is simply not possible with the original 6883 as it doesn't have any connection to the bus). Normally the lowest address of each pair clears the register bit, the upper address sets the register bit.
 
 ## Mapped Addresses
 
