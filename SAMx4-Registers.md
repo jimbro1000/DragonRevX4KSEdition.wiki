@@ -20,7 +20,7 @@ The SAMx4 maintains most of the original mapped memory addresses for latching th
 | FFCE / 65496 | Clear / Set F4 | |
 | FFD0 / 65498 | Clear / Set F5 | |
 | FFD2 / 65500 | Clear / Set F6 | |
-| FFD4 / 65552 | Clear / Set P1 | P1 optionally maps the upper 64k ram to $0000 in RAM/ROM mode |
+| FFD4 / 65552 | Clear / Set P1 | P1 optionally maps the upper 32k ram to $0000 in RAM/ROM mode |
 | FFD6 / 65494 | Clear / Set R0 | Compatibility mode - R is a 2 bit register controlling clock speed |
 | FFD6 / 65494 | Set R0..1 | Expanded mode |
 | FFD8 / 65496 | Clear / Set R1 | |
