@@ -1,1 +1,1 @@
-Dragon Rev X4 Kitchen Sink Edition
+Dragon Rev X4 and Rev X4 (ATX) Kitchen Sink Edition
